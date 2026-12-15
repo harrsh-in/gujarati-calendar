@@ -14,3 +14,27 @@
 - Toolchain pinned with `mise` (Node, pnpm, Flutter).
 - Reviewed notices, holidays and exceptions are curated via pull requests to `data/` with provenance; a job publishes them. No admin UI.
 - Operator monitoring: error logs only for failed or missed jobs. No external alerting, nothing user-facing.
+- Visual direction: digitised Gujarati wall calendar on Material 3. Paper-cream background, kumkum red for Sundays and holidays, saffron accent.
+- Palette light: background #FFFBF2, card #FFFFFF, ink #1C1917, muted #57534E, holiday red #991B1B (8.0:1 on cream), saffron #9A3412 (7.1:1 on cream; white on it 7.3:1), unverified outline #78716C. Palette dark: background #1A1714, surface #26211C, text #F5EFE6, muted #B8AFA3, holiday red #F87171, saffron #FB923C with #1A1714 text on it, unverified outline #8A8178. Red and saffron have near-equal luminance, so the symbols are what tell them apart.
+- Month grid starts on રવિ (Sunday). Sunday and holiday dates use holiday red plus bold weight, because #991B1B is only 2.1:1 against ink.
+- ચોઘડિયાં rows: Gujarati name always shown, row tinted by quality. Good (શુભ, લાભ, અમૃત) light #E7F5EC / dark #16291F; neutral (ચલ) card or surface colour; bad (ઉદ્વેગ, રોગ, કાળ) light #F8E8E4 / dark #33201C. Text and muted text pass 6.4:1 or better on every tint.
+- Today view order: date header (Gregorian, Gujarati month, સુદ/વદ, તિથિ, samvat), today's festival, fast or holiday, current ચોઘડિયું card with time remaining, full day and night ચોઘડિયાં, Rahu Kaal / Gulika / Yamaganda, sunrise and sunset, next three upcoming events.
+- Motion: calm and gentle. Material 3 standard easing only (`Easing.standard`, `Easing.standardDecelerate` on enter, `Easing.standardAccelerate` on exit); no emphasized, overshoot, bounce, elastic or stagger curves. Durations from shared tokens: 150-200 ms for colour and selection changes, 300 ms for screen and tab changes, 400 ms for the current ચોઘડિયું highlight crossfade. At most one or two animated elements per view, and every animation can be interrupted.
+- Month and day swipes follow the finger and settle with standard deceleration. Today button or picker jumps of one step slide; longer jumps crossfade instead of scrolling through intermediate months.
+- Tab switches and opening day detail use a fade-through (outgoing fades out, incoming fades in with a slight 8 dp rise). Ad banner fades in inside its reserved slot; nothing shifts layout. Countdown shows minutes and updates once a minute, without per-second ticking.
+- When `MediaQuery.disableAnimationsOf(context)` is true, slides and fades become instant; swipes still track the finger.
+- Day detail: tapping a grid day opens the today-view layout for that date, with swipe to previous and next day.
+- Month navigation: swipe between months, month title opens a month/year picker limited to the rolling range, a today button jumps back, and range edges show a clear end-of-range state.
+- Notification permission (Android 13+) is requested only when the user first turns on a reminder; the calendar never depends on it.
+- Reminder opt-in preselects only the previous-evening lead time; users add others.
+- તહેવાર tab: sections by અમાન્ત month (કારતક ... આસો, અધિક માસ marked), Gregorian date on each row, filter chips for festivals, fasts, government holidays and bank holidays.
+- Grid numerals: Gregorian date in Latin digits; તિથિ, samvat and other Gujarati values in Gujarati digits.
+- Font: Noto Sans Gujarati (with Noto Sans for Latin), bundled as app assets so the first offline launch renders correctly; no runtime font fetching.
+- Theme: light and dark, following the system by default with a manual override in settings.
+- Launch screen: today view first (તિથિ, sunrise/sunset, current ચોઘડિયું with time remaining, Rahu Kaal); month grid one tab away.
+- Grid event marks combine colour with a symbol, never colour alone: holiday red date plus badge, festival saffron dot, fasts (અગિયારસ, પૂનમ, અમાસ) moon glyph, unverified dashed outline plus `?`.
+- Ads: adaptive banner fixed at the bottom above navigation, height reserved before the ad loads, kept away from grid cells and ચોઘડિયાં rows.
+- Navigation: three bottom tabs આજ, મહિનો, તહેવાર (festival and holiday list); settings (place, theme, reminders) behind a gear in the top bar.
+- Tradition splits (Smarta/Vaishnav અગિયારસ, જન્માષ્ટમી): both grid days get the normal event mark; today view, day view and festival list carry the સ્માર્ત / વૈષ્ણવ labels.
+- First launch place: short Gujarati explanation, then Android foreground location permission. If denied or outside Gujarat, place search with Gujarati and Latin names.
+- Reminder lead times: 2 days before, previous evening, morning of the day, 1 hour before timed events (such as પારણાં or tithi start). Previous evening fires at 7:00 PM district time; morning of the day fires at district headquarters sunrise.
