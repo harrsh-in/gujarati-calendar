@@ -39,4 +39,5 @@
 - Navigation: three bottom tabs આજ, મહિનો, તહેવાર (festival and holiday list); settings (place, theme, reminders) behind a gear in the top bar.
 - Tradition splits (Smarta/Vaishnav અગિયારસ, જન્માષ્ટમી): both grid days get the normal event mark; today view, day view and festival list carry the સ્માર્ત / વૈષ્ણવ labels.
 - First launch place: short Gujarati explanation, then Android foreground location permission. If denied or outside Gujarat, place search with Gujarati and Latin names.
+- Milestone 1 validation scripts live in `tools/validation` (package `@gujarati-calendar/validation`, strict TypeScript run with native node type stripping, ESLint flat config). Workspace globs `tools/*` only until Milestone 2. TypeScript pinned `~6.0.3` because typescript-eslint does not support TS 7. Turbo tasks: `lint`, `typecheck`, `check:fixtures`.
 - Reminder lead times: 2 days before, previous evening, morning of the day, 1 hour before timed events (such as પારણાં or tithi start). Previous evening fires at 7:00 PM district time; morning of the day fires at district headquarters sunrise.
