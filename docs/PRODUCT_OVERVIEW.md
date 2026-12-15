@@ -20,15 +20,13 @@
 - Calculate sunrise, sunset, eight day and eight night ચોઘડિયાં, current and next interval, remaining time, Rahu Kaal, Gulika and Yamaganda locally.
 - Include Abhijit and Brahma Muhurat once their conventions pass review. Support cross-midnight intervals.
 
-## Readings and reminders
+## Reminders and offline use
 
-- Gujarati રાશિફળ for all 12 signs. Save a preferred Janma Rashi manually. No birth details.
-- Daily, weekly, monthly and yearly periods. Publish current and archived periods only. History grows from first verified ingestion. Never substitute stale readings.
-- Opt-in FCM alerts for official notices, published readings and calculated events, timed for the selected district. No alarm permission. Fixed lead-time options and cancellation. Offline devices may miss alerts.
+- Opt-in FCM alerts for official notices and calculated events, timed for the selected district. No alarm permission. Fixed lead-time options and cancellation. Offline devices may miss alerts.
 - Core calendar works offline from first launch. Calculate requested dates and timings in memory only. Download external content, place reference data and reviewed exceptions separately. Check for revisions on every launch.
 
 ## Business boundaries
 
-- No login, subscriptions, paid unlocks, AI generation, full Panchang, Kundali, matchmaking or expansion beyond Gujarat.
+- No રાશિફળ, login, subscriptions, paid unlocks, AI generation, full Panchang, Kundali, matchmaking or expansion beyond Gujarat.
 - Adaptive banners and native ads only. Keep calendar access independent of consent choices, ad availability and notification permissions.
 - Track retention, content freshness, crash-free usage and ad revenue per active user without collecting precise location for analytics.
