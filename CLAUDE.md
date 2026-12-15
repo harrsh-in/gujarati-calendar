@@ -13,4 +13,4 @@ Delegate without being asked:
 - `builder` (Sonnet): fully specified implementation tasks spanning several files or heavy boilerplate.
 - `reviewer` (Sonnet): diff review before committing a slice.
 
-Keep inline: planning, architecture and spec decisions, astronomy math in `packages/calendar_engine`, Drik disagreement calls, final verification, small edits.
+Keep inline: planning, architecture and spec decisions, astronomy math in `packages/calendar_engine`, validation disagreement calls, final verification, small edits.

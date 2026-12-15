@@ -10,12 +10,13 @@
 
 ## Data pipeline
 
-- Validation provider [AstroLogics](https://developers.astrologics.in/), Free plan. Used only by dev validation scripts; nothing from it ships in the app or API. Key in local `.env` only. Respect [usage rights](https://developers.astrologics.in/legal/terms) and rate limits.
+- Validation provider [AstroLogics](https://developers.astrologics.in/), Free plan. Used only by dev validation scripts; nothing from it ships in the app or API. Keys in local `.env` only: test key while developing scripts, live key for validation runs. Respect [usage rights](https://developers.astrologics.in/legal/terms) and rate limits.
 - GET routes under `https://api.astrologics.in/v1`. Use Gujarati labels where supported. Preserve stable IDs.
   - Calendar, lunar, tithi, festival, Ekadashi and Panchang routes are validation references only. No production ingestion of calculated values.
 - The rolling 16-year range is a navigation limit. Test its boundaries annually. Never backfill daily values or ship precomputed tables.
-- Cross-check Drik Panchang (Gujarati, amanta, per test city). No printed calendar reference. Review disagreements manually. Where traditions differ (Smarta/Vaishnav Ekadashi, Janmashtami), show both dates labelled. Jain observances such as સંવત્સરી follow the Gujarat government holiday notice, else stay flagged unverified. Record source, region, tradition, reviewer and revision. Gujarat government and RBI notices govern respective holidays.
-- Test Ahmedabad, Surat, Vadodara, Rajkot, Kutch and eastern Gujarat. Publish only independently reviewed exceptions that rules cannot resolve.
+- Validate calendar rules (tithi at sunrise, tithi end times, amanta month, adhik, samvat, festivals, Ekadashi) against AstroLogics per test city. Validate astronomy (sunrise, sunset, new moons) against the [USNO Astronomical Applications API](https://aa.usno.navy.mil/data/api). No Drik Panchang or printed calendar reference. Harrsh reviews disagreements manually. AstroLogics does not compute Vaishnav paran, so it stays flagged unverified.
+- Milestone 1 tolerances: sunrise and sunset ±1 min against USNO; new moons ±2 min against USNO; tithi end times ±2 min against AstroLogics; tithi at sunrise, month, adhik, samvat and festival dates exact match with AstroLogics. Where traditions differ (Smarta/Vaishnav Ekadashi, Janmashtami), show both dates labelled. Jain observances such as સંવત્સરી follow the Gujarat government holiday notice, else stay flagged unverified. Record source, region, tradition, reviewer and revision. Gujarat government and RBI notices govern respective holidays.
+- Test Ahmedabad, Surat, Vadodara, Rajkot, Bhuj (Kutch) and Dahod (eastern Gujarat), using cited GeoNames (CC-BY 4.0) coordinates. Never store or commit Google Maps geocodes. Publish only independently reviewed exceptions that rules cannot resolve.
 - The repo is public. Commit only reviewed expected values with citations. Never commit raw provider responses, calendar scans or secrets.
 - Publish validated revisions atomically. Keep last good version on failures. Exclude mock data, unverified observances and incomplete years from claims of verified coverage.
 
